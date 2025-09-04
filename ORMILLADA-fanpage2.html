@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Fast Food Fan Page</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      padding: 30px;
+      text-align: center;
+      background-color: #fff8e1;
+    }
+
+    h1 {
+      font-size: 36px;
+      margin-bottom: 40px;
+    }
+
+    .row {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin-bottom: 60px;
+      flex-wrap: wrap;
+    }
+
+    .box {
+      display: flex;
+      align-items: center;
+      width: 380px;
+      padding: 30px;
+      border: 2px solid BLACK;
+      border-radius: 20px;
+      background-color: #DEFDE0;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      position: relative;
+    }
+
+    .box:hover {
+      transform: scale(1.03);
+    }
+
+    .box img {
+      width: 120px;
+      border-radius: 12px;
+    }
+
+    .info-box {
+      margin-left: 20px;
+      background: #fefae0;
+      border: 1px solid #ffb703;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 14px;
+      color:black;
+      display: none;
+      animation: fadeIn 0.4s ease-in-out;
+      text-align: left;
+      max-width: 200px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateX(-10px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🍔 Fast Food Fan Page 🍟</h1>
+
+  <!-- Top Row: 2 Brands -->
+  <div class="row">
+    <div class="box" onclick="showInfo('jollibee')">
+      <img src="Jollibee.jpg" alt="Jollibee">
+      <div id="jollibee" class="info-box">
+        Jollibee is a Filipino fast-food icon known for Chickenjoy and Jolly Spaghetti.
+      </div>
+    </div>
+
+    <div class="box" onclick="showInfo('mcdonalds')">
+      <img src="mcdo.jpg" alt="McDonald's">
+      <div id="mcdonalds" class="info-box">
+        McDonald's is the global leader in fast food, famous for Big Macs and fries.
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Row: 3 Brands -->
+  <div class="row">
+    <div class="box" onclick="showInfo('kfc')">
+      <img src="kfc 2.jpg" alt="KFC">
+      <div id="kfc" class="info-box">
+        KFC serves up crispy fried chicken with a secret blend of 11 herbs and spices.
+      </div>
+    </div>
+
+    <div class="box" onclick="showInfo('burgerking')">
+      <img src="burgerking.jpg" alt="Burger King">
+      <div id="burgerking" class="info-box">
+        Burger King is known for flame-grilled Whoppers and bold flavors.
+      </div>
+    </div>
+
+    <div class="box" onclick="showInfo('wendys')">
+      <img src="wendys.jpg" alt="Wendy's">
+      <div id="wendys" class="info-box">
+        Wendy's offers fresh, never frozen beef and its iconic Frosty dessert.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showInfo(id) {
+      const boxes = document.querySelectorAll('.info-box');
+      boxes.forEach(box => box.style.display = 'none');
+
+      const selected = document.getElementById(id);
+      selected.style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
